@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lanao del Norte Tourism Statistics</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --blue: #004aad;
+      --red: #ef233c;
+      --yellow: #f9c74f;
+      --light: #f8f9fa;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--light);
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .love {
+      color: var(--yellow);
+      font-weight: bold;
+    }
+
+    nav.navbar {
+      background-color: var(--blue);
+    }
+
+    nav a.nav-link {
+      color: white !important;
+      font-weight: 500;
+    }
+
+    nav a.nav-link:hover {
+      background-color: var(--red);
+      color: white !important;
+    }
+
+    footer {
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    footer .tagline {
+      color: var(--yellow);
+      font-weight: bold;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1 class="fw-bold mb-1">Lanao del Norte Provincial Tourist Statistics Dashboard</h1>
+    <p class="mb-0"><span class="love">UNLAD Lanao del Norte</span></p>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand text-white fw-semibold" href="#">Discover 🔍 </a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#">About Tourist Data Collection 📊></a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Accreditted Accommodation Establisments 🛏️></a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Tourist Attractions 🗺️></a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact Us 📞 ></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container my-5 bg-white p-4 rounded-4 shadow-sm">
+
+    <!-- FILTERS -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <label for="yearSelect" class="form-label fw-semibold">Select Year:</label>
+        <select id="yearSelect" class="form-select" onchange="updateDashboard()">
+          <option value="2024">2025</option>
+          <option value="2023">2024</option>
+          <option value="2019">2023</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label for="metricSelect" class="form-label fw-semibold">Select Metric:</label>
+        <select id="metricSelect" class="form-select" onchange="updateDashboard()">
+          <option value="arrivals">Quarterly Tourist Arrivals</option>
+          <option value="domesticVsForeign">Domestic vs Foreign</option>
+          <option value="growth">Yearly Growth Trend</option> 
+        </select>
+      </div>
+    </div>
+
+  <!-- SECOND CONTAINER -->
+  <div class="container my-5">
+    <h2 class="fw-bold mb-4 text-center">Annual Data Report C.Y. 2025</h2>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+          <img src="../img/DAE.jpg" class="card-img-top" alt="Tourist Arrivals">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Tourist Arrivals</h5>
+            <p class="card-text">Data on individuals who visit a region to engage in tourism activities within a specific period.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+          <img src="../img/VAR.jpg" class="card-img-top" alt="Annual Day Visitors">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Convention Utilization Survey</h5>
+            <p class="card-text">Meetings, Incentives, Convention and Exhibitions</p>
+            <h5 class="card-title fw-bold">Tourist Attraction Visitor Record</h5>
+            <p class="card-text">data or log that tracks the number and details of visitors who go to a specific tourist attraction — such as a park, museum, waterfall, or heritage site — over a certain period.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="mb-1">©Provincial Tourism Office — Lanao del Norte </p>
+    <p class="mb-1">"The Land of Beauty and Bounty"</p>
+    <p class="tagline">❤️ LOVE The Philippines | LOVE Lanao del Norte</p>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const tourismData = {
+      2023: { total: 44264, domestic: 59196, foreign: 449 },
+      2024: { total: 59645, domestic: 72046, foreign: 291 },
+      2025 (as of 3rd Quarter): { total: 54050, domestic: 53850, foreign: 200 }
+    };
+
+    let mainChart, trendChart;
+
+    function updateDashboard() {
+      const year = document.getElementById("yearSelect").value;
+      const metric = document.getElementById("metricSelect").value;
+      const data = tourismData[year];
+      const summaryBox = document.getElementById("summaryBox");
+
+      summaryBox.innerHTML = `
+        <h4 class="text-primary">Tourism Overview — ${year}</h4>
+        <p><strong>Total Tourist Arrivals:</strong> ${data.total.toLocaleString()}</p>
+        <p><strong>Domestic Tourists:</strong> ${data.domestic.toLocaleString()}</p>
+        <p><strong>Foreign Tourists:</strong> ${data.foreign.toLocaleString()}</p>
+        <p><em>Data Source: Department of Tourism Region 10</em></p>
+      `;
+
+      const ctxMain = document.getElementById("mainChart").getContext("2d");
+      if (mainChart) mainChart.destroy();
+
+      if (metric === "arrivals") {
+        mainChart = new Chart(ctxMain, {
+          type: 'bar',
+          data: {
+            labels: ["Total Arrivals"],
+            datasets: [{
+              label: `${year} Total`,
+              data: [data.total],
+              backgroundColor: "rgba(0,74,173,0.8)"
+            }]
+          },
+          options: {
+            plugins: { title: { display: true, text: `Total Tourist Arrivals (${year})` } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      } else if (metric === "domesticVsForeign") {
+        mainChart = new Chart(ctxMain, {
+          type: 'pie',
+          data: {
+            labels: ["Domestic", "Foreign"],
+            datasets: [{
+              data: [data.domestic, data.foreign],
+              backgroundColor: ["#f94144", "#f9c74f"]
+            }]
+          },
+          options: {
+            plugins: { title: { display: true, text: `Domestic vs Foreign Tourists (${year})` } }
+          }
+        });
+      } else if (metric === "growth") {
+        const years = Object.keys(tourismData);
+        const totals = years.map(y => tourismData[y].total);
+        mainChart = new Chart(ctxMain, {
+          type: 'line',
+          data: {
+            labels: years,
+            datasets: [{
+              label: "Tourist Arrivals",
+              data: totals,
+              borderColor: "#ef233c",
+              backgroundColor: "rgba(239,35,60,0.2)",
+              fill: true,
+              tension: 0.3
+            }]
+          },
+          options: {
+            plugins: { title: { display: true, text: "Tourism Growth Trend (2019–2024)" } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+
+      const ctxTrend = document.getElementById("trendChart").getContext("2d");
+      if (trendChart) trendChart.destroy();
+
+      const allYears = Object.keys(tourismData);
+      const allTotals = allYears.map(y => tourismData[y].total);
+
+      trendChart = new Chart(ctxTrend, {
+        type: 'line',
+        data: {
+          labels: allYears,
+          datasets: [{
+            label: "Total Tourist Arrivals",
+            data: allTotals,
+            borderColor: "#004aad",
+            backgroundColor: "rgba(144,224,239,0.3)",
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: {
+          plugins: {
+            title: { display: true, text: "Lanao del Norte Tourism Trend Overview (2019–2024)" }
+          },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

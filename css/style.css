@@ -1,0 +1,174 @@
+/* Love The Philippines Color Palette:
+   Blue: #004aad
+   Red: #ef233c
+   Yellow: #f9c74f
+   White: #ffffff
+   Accent: #90e0ef
+*/
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #f8f9fa;
+  color: #222;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(90deg, #004aad, #ef233c);
+  color: #fff;
+  padding: 20px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.logo {
+  height: 60px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+header p {
+  margin: 5px 0 0;
+  font-size: 15px;
+}
+
+.love {
+  color: #f9c74f;
+  font-weight: 600;
+}
+
+/* NAVIGATION BAR */
+nav {
+  background: #004aad;
+  color: white;
+}
+
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav li {
+  margin: 0;
+}
+
+nav a {
+  display: block;
+  padding: 14px 20px;
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+nav a:hover {
+  background: #ef233c;
+}
+
+/* MAIN CONTAINER */
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* FILTERS */
+.filters {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.filters select {
+  padding: 10px 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  background: #f9f9f9;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filters select:hover {
+  border-color: #004aad;
+}
+
+/* SUMMARY */
+.summary {
+  background: #e7f5ff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  border-left: 6px solid #004aad;
+}
+
+.summary h2 {
+  color: #004aad;
+  margin-top: 0;
+}
+
+/* CHARTS */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 25px;
+}
+
+.chart-box {
+  background: #fafafa;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: linear-gradient(90deg, #004aad, #ef233c);
+  color: white;
+  margin-top: 40px;
+}
+
+footer .tagline {
+  margin-top: 8px;
+  color: #f9c74f;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .filters {
+    flex-direction: column;
+  }
+  header h1 {
+    font-size: 20px;
+  }
+  .logo {
+    height: 45px;
+  }
+}
